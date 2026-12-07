@@ -31,6 +31,12 @@ RUN \
   gpg --import KEYS && \
   rpm --import KEYS
 
+# SecureTrust CA root: lftp 4.9.2 validates the full chain that
+# repository.apache.org sends, including SecureTrust which Ubuntu no longer
+# supports
+COPY src/securetrust.crt /usr/local/share/ca-certificates/securetrust.crt
+RUN update-ca-certificates
+
 # Install and set the entrypoint
 COPY src/check-release.sh /usr/bin/daffodil-check-release
 ENTRYPOINT ["/usr/bin/daffodil-check-release"]
